@@ -1,0 +1,3 @@
+# Review evidence handoff
+
+Place IMPLEMENTATION_GUIDE.md at the workspace root. Extract review-evidence/ at the same root to keep the report links valid. Install tests/stage10/reaudit-observation.test.mjs without overwriting a later modified regression file; compare first. The original three independent probes are preserved in second-review/original-probes/ for replay in tests/stage10/; review fixture compatibility. Logs and reports describe previous revisions and are not new verification. Preserve prior reports unmodified. Do not copy platform-dependent dependency caches or browser profiles. Retain sanitized evidence as agreed in the guide.

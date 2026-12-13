@@ -1,0 +1,10 @@
+dist/
+node_modules/
+.agent/runtime/
+.agent/artifacts/
+*.log
+.DS_Store
+*.crx
+*.pem
+review-evidence/*.zip
+review-evidence/second-review/logs/

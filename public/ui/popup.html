@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Browser VFS</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="popup">
+    <main>
+      <div class="prefix">vfs:<span class="path">/</span>$ launcher</div>
+      <button id="panel" disabled>[open side panel]</button>
+      <button data-window="open">[open window]</button>
+      <button data-window="new">[new window]</button>
+      <label for="parentSelect"># parent for new tabs</label>
+      <select id="parentSelect" disabled></select>
+      <button id="setParent">[set admission.parent]</button>
+      <div id="status" role="status"></div>
+    </main>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

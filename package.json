@@ -1,0 +1,34 @@
+{
+  "name": "browser-vfs",
+  "version": "0.0.0-stage10e",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "acceptance": "node tools/acceptance.mjs",
+    "acceptance:human": "node tools/human-acceptance.mjs",
+    "experiment:new-tab-ui": "node tools/new-tab-ui-experiment.mjs",
+    "experiment:parent-signal": "node tools/parent-signal-experiment.mjs",
+    "acceptance:stage7": "node tools/stage7-acceptance.mjs",
+    "test:core": "npm run build && node --test tests/core/*.test.mjs",
+    "test:stages45": "npm run build && node --test tests/stages/*.test.mjs",
+    "validate:current": "npm run typecheck && npm run test:core && npm run test:stages45 && npm run acceptance:stage7 && npm run acceptance:stage89 && npm run acceptance:human",
+    "acceptance:stage89": "node tools/stage89-acceptance.mjs",
+    "prototype:parser": "node --test tests/stage10/lexer.test.mjs && node tools/prototype.mjs parser",
+    "prototype:hosts": "node tools/prototype.mjs hosts",
+    "test:stage10": "npm run build && node --test tests/stage10/*.test.mjs",
+    "acceptance:stage10": "node tools/stage10-acceptance.mjs",
+    "acceptance:cold": "node tools/cold-probe.mjs",
+    "acceptance:native": "node tools/native-probe.mjs",
+    "test:original-probes": "node tools/original-probes.mjs",
+    "acceptance:migration": "node tools/migration-acceptance.mjs",
+    "verify:stage10": "node tools/verify.mjs"
+  },
+  "devDependencies": {
+    "peggy": "5.1.1",
+    "prettier": "3.10.2",
+    "typescript": "7.0.2",
+    "valibot": "1.6.0"
+  }
+}

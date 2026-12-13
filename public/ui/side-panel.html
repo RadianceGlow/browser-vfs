@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Browser VFS · Side panel</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="terminal">
+    <header>
+      <span># tree / &nbsp; ls --help</span>
+      <button id="launch">[open window]</button>
+    </header>
+    <main id="screen">
+      <div id="history" role="log" aria-label="Command output"></div>
+      <form id="prompt">
+        <label for="source">vfs:<span id="cwd">/</span>$ </label>
+        <textarea
+          id="source"
+          aria-label="Command"
+          rows="1"
+          autofocus
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+        ></textarea>
+      </form>
+      <div id="status" role="status"></div>
+    </main>
+    <script type="module" src="terminal.js"></script>
+  </body>
+</html>

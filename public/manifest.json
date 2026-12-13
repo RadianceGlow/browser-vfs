@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Browser VFS",
+  "version": "0.0.3",
+  "description": "Organize browser resources in a persistent virtual tree from a side panel or window.",
+  "permissions": [
+    "tabs",
+    "storage",
+    "webNavigation",
+    "sidePanel"
+  ],
+  "background": {
+    "service_worker": "background/worker-v3.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Browser VFS",
+    "default_popup": "ui/popup.html"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+Y",
+        "mac": "Command+Shift+Y"
+      },
+      "description": "Open Browser VFS launcher"
+    }
+  },
+  "side_panel": {
+    "default_path": "ui/side-panel.html"
+  }
+}

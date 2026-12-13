@@ -1,0 +1,124 @@
+* {
+  box-sizing: border-box;
+}
+:root {
+  color-scheme: dark;
+  background: #101010;
+  color: #e1e1e1;
+  font:
+    14px/1.45 "DejaVu Sans Mono",
+    "Liberation Mono",
+    Consolas,
+    monospace;
+  font-variant-ligatures: none;
+  --prompt: #8ada82;
+  --path: #8fc2ff;
+  --muted: #aaa;
+}
+body,
+pre,
+button,
+select,
+textarea {
+  margin: 0;
+  font: inherit;
+  color: inherit;
+}
+button,
+select,
+textarea {
+  background: none;
+  border: 0;
+  padding: 0;
+}
+button {
+  cursor: pointer;
+  text-align: left;
+  color: var(--path);
+}
+button:is(:hover, :focus-visible),
+select:focus-visible {
+  color: #101010;
+  background: #ddd;
+  outline: none;
+}
+button:disabled {
+  color: var(--muted);
+  cursor: default;
+}
+.popup {
+  width: 336px;
+  padding: 10px;
+}
+.popup main {
+  display: grid;
+  grid-template-columns: 100%;
+  gap: 3px;
+  justify-items: start;
+}
+.popup label {
+  margin-top: 1em;
+  color: var(--muted);
+}
+select {
+  width: 100%;
+  background-color: #242424;
+}
+.terminal {
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding: 5px 8px 0;
+  color: var(--muted);
+}
+#screen {
+  min-width: 0;
+  overflow: auto;
+  padding: 0 8px 8px;
+  cursor: text;
+}
+pre,
+#status {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  tab-size: 4;
+}
+#status {
+  color: var(--muted);
+}
+#prompt {
+  display: flex;
+  align-items: start;
+}
+#prompt label,
+.prefix {
+  white-space: pre;
+  color: var(--prompt);
+}
+#cwd,
+.prefix .path {
+  color: var(--path);
+}
+textarea {
+  flex: 1;
+  min-width: 0;
+  field-sizing: content;
+  resize: none;
+  outline: none;
+  overflow-wrap: anywhere;
+  caret-color: var(--prompt);
+  tab-size: 4;
+}
+.error {
+  color: #ff8b85;
+}
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: 1px solid Highlight;
+  }
+}
